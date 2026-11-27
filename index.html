@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JB SREERAM — 3D Scroll Portfolio | Full-Stack Architect & AI Engineer</title>
+  <meta name="description" content="Official 3D interactive scrollytelling portfolio of JB SREERAM. Full-Stack Architect, Creative Technologist, and AI Engineer powered by dual-sequence 120fps canvas animations and Stark Industries HUD." />
+  <meta name="keywords" content="JB Sreeram, Sreeram Portfolio, 3D Scroll Portfolio, Full Stack Developer, AI Engineer, WebGL, Three.js, Stark Industries, Iron Man 3D Scroll" />
+  <meta name="theme-color" content="#03060c" />
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+
+  <!-- Cyber Scanning Lines Overlay -->
+  <div class="scanlines"></div>
+  <div class="hud-vignette"></div>
+
+  <!-- Custom HUD Reticle -->
+  <div id="custom-reticle"></div>
+
+  <!-- Shockwave Flash Overlay -->
+  <div id="shockwave-overlay"></div>
+
+  <!-- Arc Reactor Preloader -->
+  <div id="preloader">
+    <div class="loader-reactor">
+      <div class="reactor-ring-outer"></div>
+      <div class="reactor-ring-inner"></div>
+      <div class="reactor-core"></div>
+    </div>
+    <div class="loader-title">JB SREERAM</div>
+    <div class="loader-subtitle">STARK OS // INITIALIZING DUAL VIDEO PROTOCOLS</div>
+    <div class="loader-bar-wrap">
+      <div class="loader-bar-fill" id="loader-bar"></div>
+    </div>
+    <div class="loader-percentage" id="loader-pct">0%</div>
+  </div>
+
+  <!-- Background Scrollytelling Canvas -->
+  <div id="canvas-container">
+    <canvas id="hero-canvas"></canvas>
+  </div>
+
+  <!-- Nanotech Ambient Particles Canvas -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Top Stark Navigation Bar -->
+  <header class="stark-nav">
+    <div class="nav-brand">
+      <div class="nav-brand-logo">
+        <div class="dot"></div>
+      </div>
+      <div class="nav-brand-text">
+        <span class="brand-name">JB SREERAM</span>
+        <span class="brand-spec">MARK LXXXV // ARCHITECT</span>
+      </div>
+    </div>
+
+    <div class="nav-actions">
+      <!-- Sequence Mode Selector -->
+      <button class="hud-btn" id="mode-toggle-btn" title="Cycle Video Scroller Mode">
+        <span id="mode-btn-label">MODE: DUAL 338F</span>
+      </button>
+
+      <!-- Audio Synthesizer Toggle -->
+      <button class="hud-btn audio-btn" id="audio-toggle" title="Toggle Stark Synthesizer">
+        <div class="eq-bars">
+          <div class="eq-bar"></div>
+          <div class="eq-bar"></div>
+          <div class="eq-bar"></div>
+          <div class="eq-bar"></div>
+        </div>
+        <span id="audio-label">AUDIO: OFF</span>
+      </button>
+
+      <!-- Terminal Trigger -->
+      <button class="hud-btn" id="open-terminal-btn">
+        <span>>_ TERMINAL</span>
+      </button>
+
+      <!-- Contact Uplink CTA -->
+      <button class="hud-btn hud-btn-gold" id="nav-contact-btn">
+        <span>INITIATE UPLINK</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Left Telemetry HUD -->
+  <aside class="hud-telemetry-left">
+    <div class="telemetry-node">
+      SYS: <span class="val">ONLINE [MARK LXXXV]</span>
+    </div>
+    <div class="telemetry-node gold-accent">
+      SEQUENCE: <span class="val" id="hud-video-seq">PHASE 1 // ARMOR MATRIX</span>
+    </div>
+    <div class="telemetry-node">
+      CORE: <span class="val" id="core-temp">37.2°C // NOMINAL</span>
+    </div>
+    <div class="telemetry-node">
+      NEURAL COMPUTE: <span class="val">14.2 TFLOPS</span>
+    </div>
+    <div class="telemetry-node">
+      NANITE INTEGRITY: <span class="val">100%</span>
+    </div>
+    <div class="telemetry-node">
+      COORDINATES: <span class="val" id="hud-coords">X: 1920 | Y: 1080</span>
+    </div>
+  </aside>
+
+  <!-- Right Scroll Track HUD -->
+  <aside class="hud-telemetry-right">
+    <span class="scroll-percentage-label" id="scroll-pct-label">STAGE 01 // 0%</span>
+    <div class="scroll-track">
+      <div class="scroll-indicator" id="scroll-indicator-bar"></div>
+    </div>
+  </aside>
+
+  <!-- Multi-Stage Pinned Scrollytelling Stages -->
+  <main id="scroll-wrapper">
+
+    <!-- STAGE 1: HERO IDENTITY (0% - 25%) -->
+    <section class="story-stage active" id="stage-1" data-stage="1">
+      <div class="hero-content">
+        <div class="hero-pill">
+          <span class="pulse-dot"></span>
+          <span>FULL-STACK ARCHITECT & AI ENGINEER</span>
+        </div>
+        <h1 class="hero-title">
+          JB <span class="highlight">SREERAM</span>
+        </h1>
+        <div class="hero-subtitle">
+          ENGINEERING THE FUTURE WITH CODE & INTELLIGENCE
+        </div>
+        <p class="hero-description">
+          Specializing in ultra-performant full-stack architectures, real-time 3D WebGL experiences, and autonomous multi-agent AI ecosystems built to Stark Industries standards.
+        </p>
+
+        <div class="hero-cta-group">
+          <button class="hud-btn hud-btn-gold" id="btn-scroll-skills">
+            <span>EXPLORE TECH STACK ↓</span>
+          </button>
+          <button class="hud-btn" id="btn-scroll-projects">
+            <span>TACTICAL ARSENAL</span>
+          </button>
+          <button class="hud-btn" id="btn-quick-terminal">
+            <span>LAUNCH CLI</span>
+          </button>
+        </div>
+
+        <div class="hero-stats-bar">
+          <div class="stat-item">
+            <span class="stat-num">120 FPS</span>
+            <span class="stat-label">CANVAS PIPELINE</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">338</span>
+            <span class="stat-label">DUAL VIDEO FRAMES</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-num">99.9%</span>
+            <span class="stat-label">SYSTEM UPTIME</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 2: WEBSITE SKILL PACK MATRIX (25% - 50%) -->
+    <section class="story-stage stage-tech" id="stage-2" data-stage="2">
+      <div class="tech-grid-wrapper">
+        <div class="section-label">// SYSTEM ARCHITECTURE MATRIX</div>
+        <h2 class="section-title">WEBSITE SKILL PACK</h2>
+        <div class="tech-cards-container">
+          
+          <!-- Category 1: Frontend & 3D WebGL -->
+          <div class="tech-card">
+            <div class="tech-card-header">
+              <span class="tech-cat-title">01 // FRONTEND & 3D</span>
+              <svg class="tech-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                <polyline points="2 17 12 22 22 17"></polyline>
+                <polyline points="2 12 12 17 22 12"></polyline>
+              </svg>
+            </div>
+            <div class="skill-list">
+              <div class="skill-bar-item">
+                <div class="skill-bar-header"><span>Three.js / WebGL / Canvas</span><span class="lvl">96%</span></div>
+                <div class="skill-track-bg"><div class="skill-track-fill" style="width: 96%"></div></div>
+              </div>
+              <div class="skill-bar-item">
+                <div class="skill-bar-header"><span>React 19 / Next.js 15</span><span class="lvl">94%</span></div>
+                <div class="skill-track-bg"><div class="skill-track-fill" style="width: 94%"></div></div>
+              </div>
+              <div class="skill-bar-item">
+                <div class="skill-bar-header"><span>GSAP / Lenis / Framer</span><span class="lvl">98%</span></div>
+                <div class="skill-track-bg"><div class="skill-track-fill" style="width: 98%"></div></div>
+              </div>
+            </div>
+            <div class="tech-chips">
+              <span class="tech-chip">TypeScript</span>
+              <span class="tech-chip">TailwindCSS</span>
+              <span class="tech-chip">GLSL Shaders</span>
+              <span class="tech-chip">Web Audio API</span>
+            </div>
+          </div>
+
+          <!-- Category 2: AI & Agentic Systems -->
+          <div class="tech-card gold-style">
+            <div class="tech-card-header">
+              <span class="tech-cat-title">02 // AI & AGENTS</span>
+              <svg class="tech-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+              </svg>
+            </div>
+            <div class="skill-list">
+              <div class="skill-bar-item">
+                <div class="skill-bar-header"><span>Gemini API / Multi-Agents</span><span class="lvl">95%</span></div>
+                <div class="skill-track-bg"><div class="skill-track-fill" style="width: 95%"></div></div>
+              </div>
+              <div class="skill-bar-item">
+                <div class="skill-bar-header"><span>LangChain / RAG Pipelines</span><span class="lvl">92%</span></div>
+                <div class="skill-track-bg"><div class="skill-track-fill" style="width: 92%"></div></div>
+              </div>
+              <div class="skill-bar-item">
+                <div class="skill-bar-header"><span>Computer Vision / OpenCV</span><span class="lvl">88%</span></div>
+                <div class="skill-track-bg"><div class="skill-track-fill" style="width: 88%"></div></div>
+              </div>
+            </div>
+            <div class="tech-chips">
+              <span class="tech-chip">Multi-Agent Swarms</span>
+              <span class="tech-chip">Vector DBs</span>
+              <span class="tech-chip">Live API WebSockets</span>
+              <span class="tech-chip">Embeddings</span>
+            </div>
+          </div>
+
+          <!-- Category 3: Backend & Cloud Infrastructure -->
+          <div class="tech-card">
+            <div class="tech-card-header">
+              <span class="tech-cat-title">03 // BACKEND & CLOUD</span>
+              <svg class="tech-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
+                <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
+                <line x1="6" y1="6" x2="6.01" y2="6"></line>
+                <line x1="6" y1="18" x2="6.01" y2="18"></line>
+              </svg>
+            </div>
+            <div class="skill-list">
+              <div class="skill-bar-item">
+                <div class="skill-bar-header"><span>Node.js / Python / FastAPI</span><span class="lvl">94%</span></div>
+                <div class="skill-track-bg"><div class="skill-track-fill" style="width: 94%"></div></div>
+              </div>
+              <div class="skill-bar-item">
+                <div class="skill-bar-header"><span>Docker / Kubernetes / AWS</span><span class="lvl">90%</span></div>
+                <div class="skill-track-bg"><div class="skill-track-fill" style="width: 90%"></div></div>
+              </div>
+              <div class="skill-bar-item">
+                <div class="skill-bar-header"><span>PostgreSQL / Redis / Kafka</span><span class="lvl">91%</span></div>
+                <div class="skill-track-bg"><div class="skill-track-fill" style="width: 91%"></div></div>
+              </div>
+            </div>
+            <div class="tech-chips">
+              <span class="tech-chip">Microservices</span>
+              <span class="tech-chip">gRPC</span>
+              <span class="tech-chip">GraphQL</span>
+              <span class="tech-chip">CI/CD Pipelines</span>
+            </div>
+          </div>
+
+          <!-- Category 4: Systems & Performance -->
+          <div class="tech-card gold-style">
+            <div class="tech-card-header">
+              <span class="tech-cat-title">04 // SYSTEMS & PERF</span>
+              <svg class="tech-card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M18 20V10"></path>
+                <path d="M12 20V4"></path>
+                <path d="M6 20v-6"></path>
+              </svg>
+            </div>
+            <div class="skill-list">
+              <div class="skill-bar-item">
+                <div class="skill-bar-header"><span>High-DPI Canvas Rendering</span><span class="lvl">99%</span></div>
+                <div class="skill-track-bg"><div class="skill-track-fill" style="width: 99%"></div></div>
+              </div>
+              <div class="skill-bar-item">
+                <div class="skill-bar-header"><span>WebAssembly / Rust Core</span><span class="lvl">85%</span></div>
+                <div class="skill-track-bg"><div class="skill-track-fill" style="width: 85%"></div></div>
+              </div>
+              <div class="skill-bar-item">
+                <div class="skill-bar-header"><span>Edge Optimization</span><span class="lvl">93%</span></div>
+                <div class="skill-track-bg"><div class="skill-track-fill" style="width: 93%"></div></div>
+              </div>
+            </div>
+            <div class="tech-chips">
+              <span class="tech-chip">Memory Pools</span>
+              <span class="tech-chip">Web Workers</span>
+              <span class="tech-chip">Zero-Copy Buffer</span>
+              <span class="tech-chip">WASM</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 3: TACTICAL PROJECT ARSENAL (50% - 75%) -->
+    <section class="story-stage stage-projects" id="stage-3" data-stage="3">
+      <div class="projects-container">
+        <div class="section-label">// FLIGHT DYNAMICS & MISSIONS</div>
+        <h2 class="section-title">TACTICAL ARSENAL</h2>
+        <div class="projects-grid">
+
+          <!-- Project 1: AEGIS -->
+          <div class="project-item" data-project-id="aegis">
+            <div>
+              <span class="project-badge">SYSTEM 01 // AGENTIC AI</span>
+              <h3 class="project-title">PROJECT A.E.G.I.S.</h3>
+              <p class="project-desc">Autonomous multi-agent AI swarm engine orchestrating concurrent multi-step reasoning, RAG memory caches, and cross-tool actions.</p>
+            </div>
+            <div class="project-footer">
+              <div class="project-tech-tags">
+                <span class="tech-chip">Gemini API</span>
+                <span class="tech-chip">LangChain</span>
+                <span class="tech-chip">FastAPI</span>
+              </div>
+              <span class="project-inspect-btn">INSPECT →</span>
+            </div>
+          </div>
+
+          <!-- Project 2: VISION -->
+          <div class="project-item" data-project-id="vision">
+            <div>
+              <span class="project-badge">SYSTEM 02 // 3D SPATIAL</span>
+              <h3 class="project-title">PROJECT V.I.S.I.O.N.</h3>
+              <p class="project-desc">Ultra-fast 3D WebGL spatial audio visualizer dynamically deforming geometric meshes and particle fields via real-time GLSL shaders.</p>
+            </div>
+            <div class="project-footer">
+              <div class="project-tech-tags">
+                <span class="tech-chip">Three.js</span>
+                <span class="tech-chip">GLSL</span>
+                <span class="tech-chip">Web Audio</span>
+              </div>
+              <span class="project-inspect-btn">INSPECT →</span>
+            </div>
+          </div>
+
+          <!-- Project 3: MARK LXXXV SCROLLER -->
+          <div class="project-item" data-project-id="mark">
+            <div>
+              <span class="project-badge">SYSTEM 03 // 120FPS CANVAS</span>
+              <h3 class="project-title">PROJECT M.A.R.K. LXXXV</h3>
+              <p class="project-desc">The dual-video 120fps scrollytelling architecture powering this experience with inertial smoothing and Stark HUD telemetry.</p>
+            </div>
+            <div class="project-footer">
+              <div class="project-tech-tags">
+                <span class="tech-chip">Canvas 2D</span>
+                <span class="tech-chip">Lenis</span>
+                <span class="tech-chip">GSAP</span>
+              </div>
+              <span class="project-inspect-btn">INSPECT →</span>
+            </div>
+          </div>
+
+          <!-- Project 4: JARVIS LIVE STREAM -->
+          <div class="project-item" data-project-id="jarvis">
+            <div>
+              <span class="project-badge">SYSTEM 04 // REAL-TIME AI</span>
+              <h3 class="project-title">PROJECT J.A.R.V.I.S.</h3>
+              <p class="project-desc">Real-time bidirectional multimodal voice and vision assistant running on WebSocket streams with native audio synthesis.</p>
+            </div>
+            <div class="project-footer">
+              <div class="project-tech-tags">
+                <span class="tech-chip">Live API</span>
+                <span class="tech-chip">WebSockets</span>
+                <span class="tech-chip">React</span>
+              </div>
+              <span class="project-inspect-btn">INSPECT →</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 4: QUANTUM UPLINK & CONTACT (75% - 100%) -->
+    <section class="story-stage stage-contact" id="stage-4" data-stage="4">
+      <div class="contact-wrapper">
+        <div class="section-label">// SECURE TRANSMISSION CHANNEL</div>
+        <h2 class="section-title">ESTABLISH UPLINK</h2>
+        
+        <div class="contact-card-box">
+          <p style="color: var(--text-dim); max-width: 600px; margin: 0 auto 1.5rem; line-height: 1.6;">
+            Initiate encrypted communication channels for strategic technical roles, high-impact consulting, or autonomous AI systems development.
+          </p>
+
+          <div class="uplink-grid">
+            <a href="mailto:jbsreeram@gmail.com" class="uplink-node" id="link-email">
+              <span class="node-label">DIRECT COMMS</span>
+              <span class="node-val">jbsreeram@gmail.com</span>
+            </a>
+            <a href="https://github.com" target="_blank" class="uplink-node" id="link-github">
+              <span class="node-label">CODE VAULT</span>
+              <span class="node-val">github.com/jbsreeram</span>
+            </a>
+            <a href="https://linkedin.com" target="_blank" class="uplink-node" id="link-linkedin">
+              <span class="node-label">PROFESSIONAL DOSSIER</span>
+              <span class="node-val">linkedin.com/in/jbsreeram</span>
+            </a>
+          </div>
+
+          <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-top: 1.5rem;">
+            <a href="mailto:jbsreeram@gmail.com" class="hud-btn hud-btn-gold">
+              <span>SEND TRANSMISSION</span>
+            </a>
+            <button class="hud-btn" id="btn-fire-thrusters">
+              <span>ENGAGE REPULSORS</span>
+            </button>
+            <button class="hud-btn" id="btn-contact-terminal">
+              <span>OPEN STARK CLI</span>
+            </button>
+          </div>
+
+          <div class="quote-banner">
+            "Engineering state-of-the-art digital experiences with mathematical precision and uncompromising visual aesthetics."
+            <div style="font-family: var(--font-mono); font-size: 0.75rem; color: var(--stark-gold); margin-top: 0.3rem;">— JB SREERAM</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Draggable Stark CLI Terminal -->
+  <div id="stark-terminal-hud">
+    <div class="terminal-header">
+      <div class="terminal-header-title">
+        <span>STARK_OS // JB_SREERAM_TERMINAL</span>
+      </div>
+      <div class="terminal-ctrls">
+        <button class="terminal-ctrl-btn ctrl-min" id="term-min-btn" title="Minimize"></button>
+        <button class="terminal-ctrl-btn ctrl-close" id="term-close-btn" title="Close"></button>
+      </div>
+    </div>
+    <div class="terminal-output" id="terminal-output"></div>
+    <div class="terminal-quick-cmds">
+      <button class="term-chip" data-cmd="skills">skills</button>
+      <button class="term-chip" data-cmd="projects">projects</button>
+      <button class="term-chip" data-cmd="bio">bio</button>
+      <button class="term-chip" data-cmd="mode unified">mode unified</button>
+      <button class="term-chip" data-cmd="mode seq2">mode seq2</button>
+      <button class="term-chip" data-cmd="thruster">thruster</button>
+      <button class="term-chip" data-cmd="contact">contact</button>
+      <button class="term-chip" data-cmd="clear">clear</button>
+    </div>
+    <div class="terminal-input-row">
+      <span class="terminal-prompt-symbol">stark@sreeram:~$</span>
+      <input type="text" class="terminal-input" id="terminal-input" placeholder="Type a protocol (e.g. 'help', 'skills', 'thruster')..." autocomplete="off" spellcheck="false" />
+    </div>
+  </div>
+
+  <!-- Tactical Project Deep Dive Modal -->
+  <div id="project-modal">
+    <div id="modal-backdrop"></div>
+    <div class="modal-window">
+      <button class="modal-close-icon" id="modal-close-btn">&times;</button>
+      <div id="modal-dynamic-content"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
